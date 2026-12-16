@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOOLVERSE — One Platform. Endless Possibilities.</title>
+<meta name="description" content="TOOLVERSE is a free all-in-one utility platform: PDF tools, image tools, calculators, developer tools and more. Fast, private, browser-side processing. No login required.">
+<meta name="keywords" content="pdf merger, pdf splitter, image compressor, word counter, emi calculator, qr code generator, json formatter, online tools">
+<meta property="og:title" content="TOOLVERSE — One Platform. Endless Possibilities.">
+<meta property="og:description" content="20+ free online tools that work right in your browser. No login, no uploads to servers.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236d28d9'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>T</text></svg>">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#070b1d;--bg2:#0b1230;--card:#101736;--card2:#141d47;--line:#24306b;--txt:#eef1ff;--mut:#9aa7d9;--pur:#7c3aed;--blue:#2563eb;--elec:#38bdf8;--grad:linear-gradient(135deg,#7c3aed,#2563eb 55%,#38bdf8);--ok:#34d399;--err:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,rgba(124,58,237,.35),transparent),radial-gradient(800px 400px at 0% 0%,rgba(56,189,248,.22),transparent),var(--bg);color:var(--txt);min-height:100vh;line-height:1.55}
+a{color:var(--elec);text-decoration:none}
+header{position:sticky;top:0;z-index:50;background:rgba(7,11,29,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:1px;color:#fff}
+.logo .mark{width:38px;height:38px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font-size:20px}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.nav nav a{color:var(--mut)} .nav nav a:hover{color:#fff}
+.wrap{max-width:1180px;margin:auto;padding:20px 16px 60px}
+.hero{text-align:center;padding:44px 10px 26px}
+.hero h1{font-size:clamp(34px,7vw,60px);font-weight:900;letter-spacing:.5px}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:clamp(15px,2.5vw,19px);margin:10px auto 24px;max-width:640px}
+.searchbox{max-width:620px;margin:auto;display:flex;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.searchbox input{flex:1;background:transparent;border:0;color:#fff;padding:16px;font-size:16px;outline:none;min-width:0}
+.searchbox button{background:var(--grad);border:0;color:#fff;padding:0 22px;font-weight:700;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:22px 0 8px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--mut);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+.chip.active{background:var(--grad);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:22px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:20px;cursor:pointer;transition:.18s}
+.card:hover{transform:translateY(-3px);border-color:var(--pur);box-shadow:0 12px 30px rgba(37,99,235,.25)}
+.card .ico{font-size:30px;margin-bottom:10px}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{color:var(--mut);font-size:14px}
+.card .cat{display:inline-block;margin-top:12px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--elec);border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+.ad{margin:28px auto;max-width:970px;min-height:100px;border:1.5px dashed var(--line);border-radius:14px;display:grid;place-items:center;color:var(--mut);font-size:13px;letter-spacing:2px;text-transform:uppercase;background:rgba(16,23,54,.5);text-align:center;padding:14px}
+.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:18px}
+.panel h1{font-size:clamp(24px,4.5vw,36px);margin-bottom:6px}
+.panel .sub{color:var(--mut);margin-bottom:18px}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px;font-weight:600}
+input[type=text],input[type=number],input[type=date],input[type=url],textarea,select{width:100%;background:#0a1030;border:1px solid var(--line);color:#fff;border-radius:12px;padding:12px 14px;font-size:15px;outline:none;font-family:inherit}
+input:focus,textarea:focus,select:focus{border-color:var(--elec)}
+textarea{min-height:130px;resize:vertical;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+input[type=file]{width:100%;background:#0a1030;border:1.5px dashed var(--line);border-radius:12px;padding:18px;color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button.btn{background:var(--grad);border:0;color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;cursor:pointer;font-size:15px}
+button.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+button.btn:active{transform:scale(.98)}
+.out{margin-top:18px;background:#0a1030;border:1px solid var(--line);border-radius:14px;padding:16px;white-space:pre-wrap;word-break:break-word;font-size:15px;display:none}
+.out.show{display:block}
+.out .big{font-size:26px;font-weight:900;color:var(--elec)}
+.err{color:var(--err)} .ok{color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:14px}
+.stat{background:#0a1030;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{font-size:24px;display:block;color:var(--elec)}
+.stat span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+.info{margin-top:26px}
+.info h2{font-size:20px;margin:20px 0 8px}
+.info p,.info li{color:var(--mut);font-size:15px}
+.info ul{padding-left:20px}
+details{background:#0a1030;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-top:10px}
+details summary{cursor:pointer;font-weight:700}
+details p{color:var(--mut);margin-top:8px;font-size:14px}
+.back{display:inline-block;margin-top:16px;color:var(--mut);font-size:14px}
+#qrbox{background:#fff;padding:16px;border-radius:14px;display:inline-block;margin-top:14px}
+canvas.preview{max-width:100%;border-radius:12px;margin-top:14px;border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:30px 16px;text-align:center;color:var(--mut);font-size:14px}
+footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.lang{font-size:13px;color:var(--mut)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="#/"><span class="mark">T</span>TOOL<span>VERSE</span></a>
+<nav>
+<a href="#/">Home</a><a href="#/page/about">About</a><a href="#/page/contact">Contact</a><a href="#/page/privacy">Privacy</a><a href="#/page/terms">Terms</a>
+<span class="lang">🌐 English (more languages coming soon)</span>
+</nav></div></header>
+<main class="wrap" id="app"></main>
+<footer>
+<div class="links"><a href="#/page/about">About</a><a href="#/page/contact">Contact</a><a href="#/page/privacy">Privacy Policy</a><a href="#/page/terms">Terms</a><a href="#/page/disclaimer">Disclaimer</a></div>
+<p>TOOLVERSE — One Platform. Endless Possibilities.<br>All tools run privately in your browser. Your files are never uploaded to our servers.</p>
+</footer>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function show(el,html){el.innerHTML=html;el.classList.add('show')}
+function copyText(t,btn){navigator.clipboard.writeText(t).then(()=>{if(btn){const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1500)}})}
+const fmtBytes=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2)+' MB';
+const CATS=['PDF Tools','Image Tools','Text Tools','Calculators','Internet Tools','Developer Tools','Education Tools','Date and Time Tools','Finance Tools'];
+const TOOLS=[
+{slug:'pdf-merger',name:'PDF Merger',cat:'PDF Tools',ico:'📄',desc:'Combine multiple PDF files into one document, right in your browser.',
+ how:['Select two or more PDF files from your device.','Files are merged in the order you selected them.','Click Merge PDFs, then download the combined file.'],
+ ex:'Merge a resume, cover letter and certificates into a single PDF for a job application.',
+ faq:[['Are my PDFs uploaded to a server?','No. Merging happens entirely in your browser using pdf-lib. Your files never leave your device.'],['Is there a file size limit?','There is no artificial limit, but very large files depend on your device memory.']],
+ html:`<label>Select PDF files (2 or more)</label><input type="file" id="f" accept="application/pdf" multiple>
+ <div class="btns"><button class="btn" id="go">Merge PDFs</button><button class="btn ghost" id="reset">Reset</button></div><div class="out" id="out"></div>`,
+ init(){const out=$('#out');$('#reset').onclick=()=>{$('#f').value='';out.className='out'};
+ $('#go').onclick=async()=>{const files=[...$('#f').files];if(files.length<2)return show(out,'<span class="err">Please select at least 2 PDF files.</span>');
+ show(out,'Merging…');try{const {PDFDocument}=PDFLib;const merged=await PDFDocument.create();
+ for(const f of files){const doc=await PDFDocument.load(await f.arrayBuffer());(await merged.copyPages(doc,doc.getPageIndices())).forEach(p=>merged.addPage(p));}
+ const bytes=await merged.save();dl(new Blob([bytes],{type:'application/pdf'}),'toolverse-merged.pdf');
+ show(out,`<span class="ok">Done!</span> Merged ${files.length} files, ${merged.getPageCount()} pages total (${fmtBytes(bytes.length)}). Download started.`);}
+ catch(e){show(out,'<span class="err">Could not merge: '+esc(e.message)+'</span>')}};}},
+
+{slug:'pdf-splitter',name:'PDF Splitter',cat:'PDF Tools',ico:'✂️',desc:'Extract selected pages from a PDF into a new file.',
+ how:['Select a PDF file.','Enter pages to extract, e.g. 1-3,5,8. Leave blank to split every page into its own PDF (downloaded one by one).','Click Split PDF and download.'],
+ ex:'Extract pages 2-4 from a 20-page report to share only the summary.',
+ faq:[['What page format should I use?','Use commas and ranges like 1-3,5,8. Page numbers start at 1.'],['Are files uploaded?','No, splitting is done locally in your browser.']],
+ html:`<label>Select PDF file</label><input type="file" id="f" accept="application/pdf">
+ <label>Pages to extract (e.g. 1-3,5) — blank = every page separately</label><input type="text" id="pages" placeholder="1-3,5">
+ <div class="btns"><button class="btn" id="go">Split PDF</button><button class="btn ghost" id="reset">Reset</button></div><div class="out" id="out"></div>`,
+ init(){const out=$('#out');$('#reset').onclick=()=>{$('#f').value='';$('#pages').value='';out.className='out'};
+ $('#go').onclick=async()=>{const f=$('#f').files[0];if(!f)return show(out,'<span class="err">Please select a PDF file.</span>');
+ try{const {PDFDocument}=PDFLib;const src=await PDFDocument.load(await f.arrayBuffer());const total=src.getPageCount();
+ const spec=$('#pages').value.trim();
+ if(!spec){for(let i=0;i<total;i++){const d=await PDFDocument.create();const[p]=await d.copyPages(src,[i]);d.addPage(p);dl(new Blob([await d.save()],{type:'application/pdf'}),'page-'+(i+1)+'.pdf');}
+ return show(out,`<span class="ok">Done!</span> Split into ${total} single-page PDFs.`);}
+ const idx=[];for(const part of spec.split(',')){const m=part.trim().match(/^(\d+)(?:-(\d+))?$/);if(!m)throw new Error('Invalid page format: '+part);
+ let a=+m[1],b=m[2]?+m[2]:a;if(a<1||b>total||a>b)throw new Error(`Pages must be between 1 and ${total}.`);for(let i=a;i<=b;i++)idx.push(i-1);}
+ const d=await PDFDocument.create();(await d.copyPages(src,idx)).forEach(p=>d.addPage(p));
+ dl(new Blob([await d.save()],{type:'application/pdf'}),'toolverse-extracted.pdf');
+ show(out,`<span class="ok">Done!</span> Extracted ${idx.length} page(s) from ${total}. Download started.`);}
+ catch(e){show(out,'<span class="err">'+esc(e.message)+'</span>')}};}},
+
+{slug:'pdf-compressor',name:'PDF Compressor',cat:'PDF Tools',ico:'🗜️',desc:'Reduce PDF file size by re-encoding its structure in your browser.',
+ how:['Select a PDF file.','Click Compress PDF.','Download the optimized file and compare sizes.'],
+ ex:'Shrink a scanned document before emailing it as an attachment.',
+ faq:[['How much smaller will my PDF get?','It depends. PDFs with uncompressed structure shrink well; already-optimized PDFs may barely change. We always show the real before/after sizes — never fake numbers.'],['Does quality change?','Pages and images are preserved; only the file structure is optimized and metadata removed.']],
+ html:`<label>Select PDF file</label><input type="file" id="f" accept="application/pdf">
+ <div class="btns"><button class="btn" id="go">Compress PDF</button><button class="btn ghost" id="reset">Reset</button></div><div class="out" id="out"></div>`,
+ init(){const out=$('#out');$('#reset').onclick=()=>{$('#f').value='';out.className='out'};
+ $('#go').onclick=async()=>{const f=$('#f').files[0];if(!f)return show(out,'<span class="err">Please select a PDF file.</span>');
+ try{const {PDFDocument}=PDFLib;const doc=await PDFDocument.load(await f.arrayBuffer());
+ doc.setTitle('');doc.setAuthor('');doc.setSubject('');doc.setKeywords([]);doc.setProducer('TOOLVERSE');doc.setCreator('TOOLVERSE');
+ const bytes=await doc.save({useObjectStreams:true});dl(new Blob([bytes],{type:'application/pdf'}),'toolverse-compressed.pdf');
+ const pct=((1-bytes.length/f.size)*100).toFixed(1);
+ show(out,`<span class="ok">Done!</span> Before: ${fmtBytes(f.size)} → After: ${fmtBytes(bytes.length)} (${pct}% smaller). Download started.`);}
+ catch(e){show(out,'<span class="err">'+esc(e.message)+'</span>')}};}},
+
+{slug:'image-resizer',name:'Image Resizer',cat:'Image Tools',ico:'🖼️',desc:'Resize any image to exact pixel dimensions.',
+ how:['Select an image (JPG, PNG, WebP).','Enter target width and height in pixels.','Click Resize and download.'],
+ ex:'Resize a photo to 1080×1080 for an Instagram post.',
+ faq:[['Will resizing distort my image?','If you enter both dimensions freely it can stretch. Keep the same aspect ratio to avoid distortion.'],['Are images uploaded?','No, resizing uses your browser canvas locally.']],
+ html:`<label>Select image</label><input type="file" id="f" accept="image/*">
+ <div class="row"><div><label>Width (px)</label><input type="number" id="w" value="1080" min="1"></div>
+ <div><label>Height (px)</label><input type="number" id="h" value="1080" min="1"></div></div>
+ <div class="btns"><button class="btn" id="go">Resize Image</button><button class="btn ghost" id="reset">Reset</button></div>
+ <div class="out" id="out"></div><canvas class="preview hidden" id="cv"></canvas>`,
+ init(){const out=$('#out');$('#reset').onclick=()=>{$('#f').value='';out.className='out';$('#cv').classList.add('hidden')};
+ $('#go').onclick=async()=>{const f=$('#f').files[0];if(!f)return show(out,'<span class="err">Please select an image.</span>');
+ const w=+$('#w').value,h=+$('#h').value;if(!w||!h)return show(out,'<span class="err">Enter valid width and height.</span>');
+ const img=await loadImg(f);const cv=$('#cv');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);cv.classList.remove('hidden');
+ cv.toBlob(b=>{dl(b,'toolverse-resized.png');show(out,`<span class="ok">Done!</span> Resized from ${img.naturalWidth}×${img.naturalHeight} to ${w}×${h} (${fmtBytes(b.size)}).`)},'image/png');};}},
+
+{slug:'image-compressor',name:'Image Compressor',cat:'Image Tools',ico:'📉',desc:'Compress JPG/WebP images with adjustable quality.',
+ how:['Select an image.','Choose quality (lower = smaller file).','Click Compress and download.'],
+ ex:'Compress a 4 MB photo to under 500 KB for a website upload form.',
+ faq:[['What quality should I choose?','70–85% is a good balance for photos. Below 50% visible artifacts appear.'],['PNG files?','PNG is lossless; for best compression we output JPG/WebP. Transparency becomes white in JPG.']],
+ html:`<label>Select image</label><input type="file" id="f" accept="image/*">
+ <label>Quality: <span id="qv">75</span>%</label><input type="range" id="q" min="5" max="100" value="75" style="width:100%">
+ <label>Output format</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select>
+ <div class="btns"><button class="btn" id="go">Compress Image</button><button class="btn ghost" id="reset">Reset</button></div>
+ <div class="out" id="out"></div><canvas class="preview hidden" id="cv"></canvas>`,
+ init(){const out=$('#out');$('#q').oninput=e=>$('#qv').textContent=e.target.value;
+ $('#reset').onclick=()=>{$('#f').value='';out.className='out';$('#cv').classList.add('hidden')};
+ $('#go').onclick=async()=>{const f=$('#f').files[0];if(!f)return show(out,'<span class="err">Please select an image.</span>');
+ const img=await loadImg(f);const cv=$('#cv');cv.width=img.naturalWidth;cv.height=img.naturalHeight;
+ const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0);cv.classList.remove('hidden');
+ const fmt=$('#fmt').value;cv.toBlob(b=>{dl(b,'toolverse-compressed.'+(fmt==='image/webp'?'webp':'jpg'));
+ show(out,`<span class="ok">Done!</span> Before: ${fmtBytes(f.size)} → After: ${fmtBytes(b.size)} (${((1-b.size/f.size)*100).toFixed(1)}% smaller).`)},fmt,+$('#q').value/100);};}},
+
+{slug:'image-format-converter',name:'Image Format Converter',cat:'Image Tools',ico:'🔄',desc:'Convert images between JPG, PNG and WebP formats.',
+ how:['Select an image.','Choose the target format.','Click Convert and download.'],
+ ex:'Convert a PNG screenshot to JPG for smaller file size, or JPG to PNG for editing.',
+ faq:[['Which format is best?','JPG for photos, PNG for graphics/transparency, WebP for websites (small + quality).'],['Is conversion private?','Yes, it runs on your device canvas.']],
+ html:`<label>Select image</label><input type="file" id="f" accept="image/*">
+ <label>Convert to</label><select id="fmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select>
+ <div class="btns"><button class="btn" id="go">Convert Image</button><button class="btn ghost" id="reset">Reset</button></div>
+ <div class="out" id="out"></div><canvas class="preview hidden" id="cv"></canvas>`,
+ init(){const out=$('#out');$('#reset').onclick=()=>{$('#f').value='';out.className='out';$('#cv').classList.add('hidden')};
+ $('#go').onclick=async()=>{const f=$('#f').files[0];if(!f)return show(out,'<span class="err">Please select an image.</span>');
+ const img=await loadImg(f);const cv=$('#cv');cv.width=img.naturalWidth;cv.height=img.naturalHeight;
+ const ctx=cv.getContext('2d');if($('#fmt').value==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);}
+ ctx.drawImage(img,0,0);cv.classList.remove('hidden');const fmt=$('#fmt').value;
+ const ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[fmt];
+ cv.toBlob(b=>{dl(b,'toolverse-converted.'+ext);show(out,`<span class="ok">Done!</span> Converted to ${ext.toUpperCase()} (${fmtBytes(b.size)}).`)},fmt,0.92);};}},
+{slug:'word-counter',name:'Word Counter',cat:'Text Tools',ico:'🔤',desc:'Count words, characters, sentences, paragraphs and reading time instantly.',
+ how:['Type or paste your text.','Counts update live as you type.','Use Copy or Reset as needed.'],
+ ex:'Check that an essay is within a 500-word limit before submitting.',
+ faq:[['How is reading time calculated?','At an average 200 words per minute.'],['Is my text stored?','No. Counting happens in your browser; nothing is sent anywhere.']],
+ html:`<label>Your text</label><textarea id="t" placeholder="Type or paste text here…"></textarea>
+ <div class="stats" id="stats"></div>
+ <div class="btns"><button class="btn ghost" id="copy">Copy Text</button><button class="btn ghost" id="reset">Reset</button></div>`,
+ init(){const t=$('#t'),st=$('#stats');const upd=()=>{const v=t.value;const words=(v.trim().match(/\S+/g)||[]).length;
+ const chars=v.length,charsNS=v.replace(/\s/g,'').length,sent=(v.match(/[.!?]+(?=\s|$)/g)||[]).length,
+ para=v.trim()?v.trim().split(/\n\s*\n/).length:0,read=words?Math.max(1,Math.round(words/200)):0;
+ st.innerHTML=[['Words',words],['Characters',chars],['No spaces',charsNS],['Sentences',sent],['Paragraphs',para],['Reading (min)',read]]
+ .map(([k,n])=>`<div class="stat"><b>${n}</b><span>${k}</span></div>`).join('')};
+ t.oninput=upd;upd();$('#copy').onclick=e=>copyText(t.value,e.target);$('#reset').onclick=()=>{t.value='';upd()};}},
+
+{slug:'case-converter',name:'Case Converter',cat:'Text Tools',ico:'Aa',desc:'Convert text to UPPER, lower, Title, Sentence, camelCase and more.',
+ how:['Paste your text.','Click a case style button.','Copy the converted result.'],
+ ex:'Turn "hello world" into "Hello World" for a heading, or "helloWorld" for code.',
+ faq:[['What is camelCase used for?','Programming variable names, e.g. userName, totalPrice.'],['Does it work offline?','Yes, after the page loads everything runs locally.']],
+ html:`<label>Your text</label><textarea id="t" placeholder="Type or paste text here…"></textarea>
+ <div class="btns" id="btns"></div><label>Result</label><textarea id="r" readonly></textarea>
+ <div class="btns"><button class="btn" id="copy">Copy Result</button><button class="btn ghost" id="reset">Reset</button></div>`,
+ init(){const t=$('#t'),r=$('#r');const modes={
+ 'UPPERCASE':s=>s.toUpperCase(),'lowercase':s=>s.toLowerCase(),
+ 'Title Case':s=>s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()),
+ 'Sentence case':s=>s.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g,c=>c.toUpperCase()),
+ 'camelCase':s=>s.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g,(m,c)=>c.toUpperCase()).replace(/^[A-Z]/,c=>c.toLowerCase()),
+ 'PascalCase':s=>s.toLowerCase().replace(/(^|[^a-zA-Z0-9]+)(.)/g,(m,p,c)=>c.toUpperCase()),
+ 'snake_case':s=>s.trim().toLowerCase().replace(/[^a-zA-Z0-9]+/g,'_'),
+ 'kebab-case':s=>s.trim().toLowerCase().replace(/[^a-zA-Z0-9]+/g,'-'),
+ 'aLtErNaTiNg':s=>[...s].map((c,i)=>i%2?c.toUpperCase():c.toLowerCase()).join('')};
+ $('#btns').innerHTML=Object.keys(modes).map(k=>`<button class="btn ghost" data-m="${k}">${k}</button>`).join('');
+ $$('#btns button').forEach(b=>b.onclick=()=>r.value=modes[b.dataset.m](t.value));
+ $('#copy').onclick=e=>copyText(r.value,e.target);$('#reset').onclick=()=>{t.value='';r.value=''};}},
+
+{slug:'age-calculator',name:'Age Calculator',cat:'Calculators',ico:'🎂',desc:'Calculate exact age in years, months, days, hours and minutes.',
+ how:['Enter your date of birth.','Optionally choose the date to calculate age at (default today).','Click Calculate Age.'],
+ ex:'Born 19 January 2004 — find exact age today for a form or application.',
+ faq:[['Does it handle leap years?','Yes, it uses real calendar dates, including Feb 29 birthdays.'],['What else does it show?','Total days lived, weeks, hours, minutes and days until your next birthday.']],
+ html:`<div class="row"><div><label>Date of birth</label><input type="date" id="dob"></div>
+ <div><label>Age at date</label><input type="date" id="at"></div></div>
+ <div class="btns"><button class="btn" id="go">Calculate Age</button><button class="btn ghost" id="reset">Reset</button></div><div class="out" id="out"></div>`,
+ init(){const out=$('#out');$('#at').value=new Date().toISOString().slice(0,10);
+ $('#reset').onclick=()=>{$('#dob').value='';out.className='out'};
+ $('#go').onclick=()=>{const dob=new Date($('#dob').value),at=new Date($('#at').value);
+ if(isNaN(dob)||isNaN(at))return show(out,'<span class="err">Please enter a valid date of birth.</span>');
+ if(dob>at)return show(out,'<span class="err">Date of birth cannot be after the selected date.</span>');
+ let y=at.getFullYear()-dob.getFullYear(),m=at.getMonth()-dob.getMonth(),d=at.getDate()-dob.getDate();
+ if(d<0){m--;d+=new Date(at.getFullYear(),at.getMonth(),0).getDate()} if(m<0){y--;m+=12}
+ const ms=at-dob,days=Math.floor(ms/864e5);
+ let next=new Date(at.getFullYear(),dob.getMonth(),dob.getDate());if(next<at)next.setFullYear(next.getFullYear()+1);
+ const toNext=Math.ceil((next-at)/864e5);
+ show(out,`<span class="big">${y} years, ${m} months, ${d} days</span>\nTotal: ${days.toLocaleString()} days • ${Math.floor(days/7).toLocaleString()} weeks • ${(days*24).toLocaleString()} hours • ${(days*1440).toLocaleString()} minutes\nNext birthday in ${toNext} day(s).`)};}},
+
+{slug:'emi-calculator',name:'EMI Calculator',cat:'Finance Tools',ico:'🏦',desc:'Calculate monthly loan EMI, total interest and total payment.',
+ how:['Enter loan amount, annual interest rate and tenure.','Click Calculate EMI.','See monthly EMI, total interest and total payable.'],
+ ex:'₹10,00,000 loan at 9% for 5 years → monthly EMI and total interest instantly.',
+ faq:[['What formula is used?','EMI = P × r × (1+r)^n / ((1+r)^n − 1), where r is monthly rate and n is months.'],['Does it include fees/taxes?','No, only principal and interest. Bank charges are extra.']],
+ html:`<div class="row"><div><label>Loan amount</label><input type="number" id="p" value="1000000" min="0"></div>
+ <div><label>Annual interest rate (%)</label><input type="number" id="r" value="9" step="0.01" min="0"></div></div>
+ <div class="row"><div><label>Tenure (years)</label><input type="number" id="y" value="5" step="0.5" min="0"></div>
+ <div><label>Currency symbol</label><input type="text" id="cur" value="₹" maxlength="3"></div></div>
+ <div class="btns"><button class="btn" id="go">Calculate EMI</button><button class="btn ghost" id="reset">Reset</button></div><div class="out" id="out"></div>`,
+ init(){const out=$('#out');$('#reset').onclick=()=>out.className='out';
+ $('#go').onclick=()=>{const P=+$('#p').value,R=+$('#r').value,Y=+$('#y').value,cur=$('#cur').value||'';
+ if(!(P>0&&R>=0&&Y>0))return show(out,'<span class="err">Enter valid loan amount, rate and tenure.</span>');
+ const n=Math.round(Y*12),r=R/1200;const emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+ const total=emi*n,f=x=>cur+Math.round(x).toLocaleString('en-IN');
+ show(out,`<span class="big">EMI: ${f(emi)} / month</span>\nPrincipal: ${f(P)}\nTotal interest: ${f(total-P)}\nTotal payable: ${f(total)} over ${n} months`)};}},
+
+{slug:'percentage-calculator',name:'Percentage Calculator',cat:'Calculators',ico:'%',desc:'Find percentages, percentage change, increase and decrease easily.',
+ how:['Choose a calculation type.','Enter the two numbers.','Click Calculate.'],
+ ex:'What is 15% of 2,000? Or: price rose from 800 to 1,000 — what % increase?',
+ faq:[['How is percentage change computed?','(New − Old) / Old × 100. Positive means increase, negative means decrease.'],['Can I use decimals?','Yes, all inputs accept decimal numbers.']],
+ html:`<label>Calculation</label><select id="mode">
+ <option value="of">What is X% of Y?</option><option value="is">X is what % of Y?</option>
+ <option value="change">Percentage change from X to Y</option></select>
+ <div class="row"><div><label>X</label><input type="number" id="x" value="15" step="any"></div>
+ <div><label>Y</label><input type="number" id="y" value="2000" step="any"></div></div>
+ <div class="btns"><button class="btn" id="go">Calculate</button><button class="btn ghost" id="reset">Reset</button></div><div class="out" id="out"></div>`,
+ init(){const out=$('#out');$('#reset').onclick=()=>out.className='out';
+ $('#go').onclick=()=>{const x=+$('#x').value,y=+$('#y').value,m=$('#mode').value;
+ if(isNaN(x)||isNaN(y))return show(out,'<span class="err">Enter both numbers.</span>');
+ let res;if(m==='of')res=`${x}% of ${y} = <span class="big">${(x*y/100).toLocaleString()}</span>`;
+ else if(m==='is'){if(y===0)return show(out,'<span class="err">Y cannot be zero.</span>');res=`${x} is <span class="big">${(x/y*100).toFixed(2)}%</span> of ${y}`;}
+ else{if(x===0)return show(out,'<span class="err">X cannot be zero.</span>');const c=(y-x)/x*100;
+ res=`From ${x} to ${y}: <span class="big">${c>=0?'+':''}${c.toFixed(2)}%</span> (${c>=0?'increase':'decrease'})`;}
+ show(out,res)};}},
+
+{slug:'qr-code-generator',name:'QR Code Generator',cat:'Internet Tools',ico:'⬛',desc:'Generate QR codes for links, text, Wi-Fi details and more.',
+ how:['Enter text or a URL.','Choose size and click Generate.','Download the QR code as PNG.'],
+ ex:'Create a QR code for your website or shop UPI/payment link to print on a poster.',
+ faq:[['Do QR codes expire?','No. The data is encoded directly in the image; it works forever.'],['Can I use it commercially?','Yes, generated QR codes are yours to use anywhere.']],
+ html:`<label>Text or URL</label><textarea id="t" placeholder="https://example.com" style="min-height:80px"></textarea>
+ <label>Size (px)</label><select id="size"><option>256</option><option selected>384</option><option>512</option></select>
+ <div class="btns"><button class="btn" id="go">Generate QR Code</button><button class="btn ghost" id="dl">Download PNG</button><button class="btn ghost" id="reset">Reset</button></div>
+ <div class="out" id="out"></div><div id="qrwrap" class="hidden"><div id="qrbox"></div></div>`,
+ init(){const out=$('#out');let made=false;
+ $('#reset').onclick=()=>{$('#t').value='';$('#qrwrap').classList.add('hidden');out.className='out';made=false};
+ $('#go').onclick=()=>{const v=$('#t').value.trim();if(!v)return show(out,'<span class="err">Enter text or a URL first.</span>');
+ const s=+$('#size').value;$('#qrbox').innerHTML='';new QRCode($('#qrbox'),{text:v,width:s,height:s,correctLevel:QRCode.CorrectLevel.M});
+ $('#qrwrap').classList.remove('hidden');made=true;show(out,'<span class="ok">QR code generated.</span> Scan it with any phone camera to test.')};
+ $('#dl').onclick=()=>{if(!made)return show(out,'<span class="err">Generate a QR code first.</span>');
+ const img=$('#qrbox img'),cv=$('#qrbox canvas');
+ if(cv)cv.toBlob(b=>dl(b,'toolverse-qr.png'));else if(img){const a=document.createElement('a');a.href=img.src;a.download='toolverse-qr.png';a.click()}};}},
+
+{slug:'url-encoder-decoder',name:'URL Encoder & Decoder',cat:'Internet Tools',ico:'🔗',desc:'Encode or decode URLs and query strings safely.',
+ how:['Paste a URL or text.','Click Encode or Decode.','Copy the result.'],
+ ex:'Encode "hello world & friends" into hello%20world%20%26%20friends for a link.',
+ faq:[['Encode vs encodeURIComponent?','We use encodeURIComponent, which safely encodes special characters for query values.'],['Why decode?','To read percent-encoded URLs shared by apps and tracking links.']],
+ html:`<label>Input</label><textarea id="t" placeholder="Paste URL or text…"></textarea>
+ <div class="btns"><button class="btn" id="enc">Encode</button><button class="btn" id="dec">Decode</button><button class="btn ghost" id="reset">Reset</button></div>
+ <label>Result</label><textarea id="r" readonly></textarea>
+ <div class="btns"><button class="btn ghost" id="copy">Copy Result</button></div><div class="out" id="out"></div>`,
+ init(){const t=$('#t'),r=$('#r'),out=$('#out');
+ $('#enc').onclick=()=>{r.value=encodeURIComponent(t.value);out.className='out'};
+ $('#dec').onclick=()=>{try{r.value=decodeURIComponent(t.value);out.className='out'}catch(e){show(out,'<span class="err">Invalid encoded text: '+esc(e.message)+'</span>')}};
+ $('#copy').onclick=e=>copyText(r.value,e.target);$('#reset').onclick=()=>{t.value='';r.value='';out.className='out'};}},
+{slug:'json-formatter',name:'JSON Formatter',cat:'Developer Tools',ico:'{ }',desc:'Format, validate and minify JSON with clear error messages.',
+ how:['Paste JSON into the box.','Click Format to pretty-print, or Minify to compress.','Invalid JSON shows the exact error.'],
+ ex:'Paste {"name":"Abhi","age":22} and get clean indented JSON.',
+ faq:[['Is my JSON sent to a server?','No, parsing happens locally with JSON.parse.'],['What indent is used?','2 spaces, the most common style.']],
+ html:`<label>JSON input</label><textarea id="t" placeholder='{"name":"TOOLVERSE","tools":20}'></textarea>
+ <div class="btns"><button class="btn" id="fmt">Format / Validate</button><button class="btn" id="min">Minify</button><button class="btn ghost" id="reset">Reset</button></div>
+ <label>Result</label><textarea id="r" readonly></textarea>
+ <div class="btns"><button class="btn ghost" id="copy">Copy Result</button><button class="btn ghost" id="dl">Download .json</button></div><div class="out" id="out"></div>`,
+ init(){const t=$('#t'),r=$('#r'),out=$('#out');
+ const run=min=>{try{const o=JSON.parse(t.value);r.value=min?JSON.stringify(o):JSON.stringify(o,null,2);
+ show(out,'<span class="ok">Valid JSON ✓</span>')}catch(e){r.value='';show(out,'<span class="err">Invalid JSON: '+esc(e.message)+'</span>')}};
+ $('#fmt').onclick=()=>run(false);$('#min').onclick=()=>run(true);
+ $('#copy').onclick=e=>copyText(r.value,e.target);
+ $('#dl').onclick=()=>{if(r.value)dl(new Blob([r.value],{type:'application/json'}),'toolverse.json')};
+ $('#reset').onclick=()=>{t.value='';r.value='';out.className='out'};}},
+
+{slug:'base64-encoder-decoder',name:'Base64 Encoder & Decoder',cat:'Developer Tools',ico:'64',desc:'Encode text to Base64 or decode Base64 back to text (Unicode safe).',
+ how:['Enter text or Base64.','Click Encode or Decode.','Copy the result.'],
+ ex:'Encode "Hello TOOLVERSE" → SGVsbG8gVE9PTFZFUlNF.',
+ faq:[['Does it support Hindi/emoji?','Yes, full Unicode is supported via UTF-8 encoding.'],['Is Base64 encryption?','No. It is encoding only — anyone can decode it. Never use it to hide passwords.']],
+ html:`<label>Input</label><textarea id="t" placeholder="Type text or paste Base64…"></textarea>
+ <div class="btns"><button class="btn" id="enc">Encode</button><button class="btn" id="dec">Decode</button><button class="btn ghost" id="reset">Reset</button></div>
+ <label>Result</label><textarea id="r" readonly></textarea>
+ <div class="btns"><button class="btn ghost" id="copy">Copy Result</button></div><div class="out" id="out"></div>`,
+ init(){const t=$('#t'),r=$('#r'),out=$('#out');
+ $('#enc').onclick=()=>{r.value=btoa(String.fromCharCode(...new TextEncoder().encode(t.value)));out.className='out'};
+ $('#dec').onclick=()=>{try{const bin=atob(t.value.trim());r.value=new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)));out.className='out'}
+ catch(e){show(out,'<span class="err">Invalid Base64 input.</span>')}};
+ $('#copy').onclick=e=>copyText(r.value,e.target);$('#reset').onclick=()=>{t.value='';r.value='';out.className='out'};}},
+
+{slug:'html-formatter',name:'HTML Formatter',cat:'Developer Tools',ico:'</>',desc:'Beautify messy HTML with proper indentation.',
+ how:['Paste HTML code.','Click Format HTML.','Copy the clean, indented result.'],
+ ex:'Turn one-line minified HTML into readable, nested markup.',
+ faq:[['Does it change my code logic?','No, only whitespace/indentation is adjusted.'],['Is code uploaded?','No, formatting is local.']],
+ html:`<label>HTML input</label><textarea id="t" placeholder="<div><h1>Hello</h1><p>World</p></div>"></textarea>
+ <div class="btns"><button class="btn" id="go">Format HTML</button><button class="btn ghost" id="reset">Reset</button></div>
+ <label>Result</label><textarea id="r" readonly></textarea>
+ <div class="btns"><button class="btn ghost" id="copy">Copy Result</button></div>`,
+ init(){const t=$('#t'),r=$('#r');
+ $('#go').onclick=()=>{const voidTags=/^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
+ let indent=0;const lines=t.value.replace(/>\s*</g,'>\n<').split('\n').map(s=>s.trim()).filter(Boolean);
+ r.value=lines.map(line=>{const close=/^<\//.test(line),open=/^<([a-zA-Z][\w-]*)/.exec(line);
+ if(close)indent=Math.max(0,indent-1);const out='  '.repeat(indent)+line;
+ if(open&&!close&&!/\/>$/.test(line)&&!voidTags.test(open[1])&&!new RegExp('</'+open[1]+'>$','i').test(line))indent++;
+ return out}).join('\n')};
+ $('#copy').onclick=e=>copyText(r.value,e.target);$('#reset').onclick=()=>{t.value='';r.value=''};}},
+
+{slug:'grade-calculator',name:'Grade Calculator',cat:'Education Tools',ico:'🎓',desc:'Calculate percentage and letter grade from marks obtained.',
+ how:['Enter marks obtained and total marks.','Click Calculate Grade.','See percentage and grade band.'],
+ ex:'420 out of 500 → 84% → Grade A.',
+ faq:[['What grade scale is used?','90+ A+, 80+ A, 70+ B, 60+ C, 50+ D, 40+ E, below 40 F. Schools may differ.'],['Multiple subjects?','Add all subjects marks together for overall percentage.']],
+ html:`<div class="row"><div><label>Marks obtained</label><input type="number" id="got" value="420" step="any" min="0"></div>
+ <div><label>Total marks</label><input type="number" id="tot" value="500" step="any" min="0"></div></div>
+ <div class="btns"><button class="btn" id="go">Calculate Grade</button><button class="btn ghost" id="reset">Reset</button></div><div class="out" id="out"></div>`,
+ init(){const out=$('#out');$('#reset').onclick=()=>out.className='out';
+ $('#go').onclick=()=>{const g=+$('#got').value,t=+$('#tot').value;
+ if(!(t>0&&g>=0&&g<=t))return show(out,'<span class="err">Enter valid marks (obtained cannot exceed total).</span>');
+ const p=g/t*100;const grade=p>=90?'A+':p>=80?'A':p>=70?'B':p>=60?'C':p>=50?'D':p>=40?'E':'F';
+ show(out,`<span class="big">${p.toFixed(2)}% — Grade ${grade}</span>\n${g} out of ${t} marks`)};}},
+
+{slug:'gpa-calculator',name:'GPA Calculator',cat:'Education Tools',ico:'📚',desc:'Calculate GPA from subject grades and credit hours (4.0 scale).',
+ how:['Add each subject: grade points (A=4, B=3, C=2, D=1, F=0) and credits.','Click Add Subject for more rows.','Click Calculate GPA.'],
+ ex:'Maths A (4 credits) + English B (3 credits) → weighted GPA.',
+ faq:[['What scale is used?','Standard 4.0 scale. A+ counts as 4.0.'],['Weighted vs unweighted?','This is credit-weighted GPA, used by most colleges.']],
+ html:`<div id="rows"></div>
+ <div class="btns"><button class="btn ghost" id="add">+ Add Subject</button><button class="btn" id="go">Calculate GPA</button><button class="btn ghost" id="reset">Reset</button></div>
+ <div class="out" id="out"></div>`,
+ init(){const rows=$('#rows'),out=$('#out');
+ const row=()=>{const d=document.createElement('div');d.className='row';d.style.marginTop='10px';
+ d.innerHTML=`<div><label>Grade</label><select class="g"><option value="4">A (4.0)</option><option value="3.7">A- (3.7)</option><option value="3.3">B+ (3.3)</option><option value="3">B (3.0)</option><option value="2.7">B- (2.7)</option><option value="2.3">C+ (2.3)</option><option value="2">C (2.0)</option><option value="1">D (1.0)</option><option value="0">F (0)</option></select></div>
+ <div><label>Credits</label><input type="number" class="c" value="3" min="0" step="0.5"></div>`;rows.appendChild(d)};
+ row();row();row();$('#add').onclick=row;
+ $('#reset').onclick=()=>{rows.innerHTML='';row();row();row();out.className='out'};
+ $('#go').onclick=()=>{let pts=0,cr=0;$$('#rows .row').forEach(r=>{const c=+r.querySelector('.c').value||0;pts+=(+r.querySelector('.g').value)*c;cr+=c});
+ if(!cr)return show(out,'<span class="err">Enter credits for at least one subject.</span>');
+ show(out,`<span class="big">GPA: ${(pts/cr).toFixed(2)} / 4.00</span>\nTotal credits: ${cr}`)};}},
+
+{slug:'date-difference-calculator',name:'Date Difference Calculator',cat:'Date and Time Tools',ico:'📅',desc:'Find days, weeks, months and years between two dates.',
+ how:['Pick start and end dates.','Click Calculate Difference.','See the gap in multiple units.'],
+ ex:'Days between today and your exam date, or between two birthdays.',
+ faq:[['Are both dates counted?','Difference is end minus start; same date = 0 days.'],['Leap years?','Handled automatically by real calendar math.']],
+ html:`<div class="row"><div><label>Start date</label><input type="date" id="a"></div>
+ <div><label>End date</label><input type="date" id="b"></div></div>
+ <div class="btns"><button class="btn" id="go">Calculate Difference</button><button class="btn ghost" id="reset">Reset</button></div><div class="out" id="out"></div>`,
+ init(){const out=$('#out');$('#a').value=new Date().toISOString().slice(0,10);
+ $('#reset').onclick=()=>out.className='out';
+ $('#go').onclick=()=>{let a=new Date($('#a').value),b=new Date($('#b').value);
+ if(isNaN(a)||isNaN(b))return show(out,'<span class="err">Please select both dates.</span>');
+ if(b<a)[a,b]=[b,a];const days=Math.round((b-a)/864e5);
+ let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();
+ if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+ show(out,`<span class="big">${days.toLocaleString()} days</span>\n= ${y} years, ${m} months, ${d} days\n= ${Math.floor(days/7)} weeks, ${days%7} days • ${(days*24).toLocaleString()} hours`)};}},
+
+{slug:'discount-calculator',name:'Discount Calculator',cat:'Finance Tools',ico:'🏷️',desc:'Calculate sale price, savings and final amount after discount.',
+ how:['Enter original price and discount percentage.','Optionally add tax percentage.','Click Calculate.'],
+ ex:'₹2,999 product at 40% off → pay ₹1,799.40, save ₹1,199.60.',
+ faq:[['How is tax applied?','Tax is added on the discounted price, as in most stores.'],['Any currency?','Yes — enter your currency symbol, amounts work the same.']],
+ html:`<div class="row"><div><label>Original price</label><input type="number" id="p" value="2999" step="any" min="0"></div>
+ <div><label>Discount (%)</label><input type="number" id="d" value="40" step="any" min="0" max="100"></div></div>
+ <div class="row"><div><label>Tax (%) optional</label><input type="number" id="tax" value="0" step="any" min="0"></div>
+ <div><label>Currency symbol</label><input type="text" id="cur" value="₹" maxlength="3"></div></div>
+ <div class="btns"><button class="btn" id="go">Calculate</button><button class="btn ghost" id="reset">Reset</button></div><div class="out" id="out"></div>`,
+ init(){const out=$('#out');$('#reset').onclick=()=>out.className='out';
+ $('#go').onclick=()=>{const p=+$('#p').value,d=+$('#d').value,tax=+$('#tax').value||0,cur=$('#cur').value||'';
+ if(!(p>=0&&d>=0&&d<=100))return show(out,'<span class="err">Enter valid price and discount (0–100%).</span>');
+ const save=p*d/100,after=p-save,taxAmt=after*tax/100,f=x=>cur+x.toLocaleString('en-IN',{maximumFractionDigits:2});
+ show(out,`<span class="big">You pay: ${f(after+taxAmt)}</span>\nYou save: ${f(save)} (${d}% off)\nPrice after discount: ${f(after)}${tax?`\nTax (${tax}%): ${f(taxAmt)}`:''}`)};}}
+];
+function loadImg(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>res(img);img.onerror=rej;img.src=URL.createObjectURL(file)})}
+const PAGES={
+about:['About TOOLVERSE',`<p>TOOLVERSE is a free, all-in-one utility platform built for users worldwide — India, USA, UK, Canada, Australia and beyond. Our tagline says it all: <b>One Platform. Endless Possibilities.</b></p><p>Every tool runs directly in your browser. Your files and text are processed on your own device and are never uploaded to our servers. No login is required for basic tools, and we do not use paid APIs behind your back.</p><p>We currently offer ${'20'} working tools across PDF, image, text, calculator, internet, developer, education, date/time and finance categories — and we are growing. Multilingual support is planned for future versions.</p>`],
+contact:['Contact Us',`<p>Questions, feedback or a tool request? We would love to hear from you.</p><p>Please mention the tool name and what went wrong, so we can fix it fast.</p>`],
+privacy:['Privacy Policy',`<p>TOOLVERSE respects your privacy. All tools process your files and text <b>locally in your browser</b>. We do not upload, store or share your files.</p><p>We may use cookies for basic analytics and advertising (such as Google AdSense) to keep the service free. Ad partners may use cookies to serve relevant ads; you can opt out via your browser settings or Google Ad Settings.</p><p>We do not sell personal data. If you contact us by email, we use your address only to reply.</p>`],
+terms:['Terms of Service',`<p>By using TOOLVERSE you agree to use the tools lawfully and at your own risk. Tools are provided "as is" without warranties. Always keep backups of important files before processing them.</p><p>You are responsible for the content you process and for checking results (for example financial calculations) before acting on them.</p>`],
+disclaimer:['Disclaimer',`<p>Calculators and tools on TOOLVERSE provide general information only and are not financial, legal, medical or professional advice. EMI, GPA, grade and discount results are estimates; verify with your bank, school or seller.</p><p>We work hard to keep tools accurate, but we cannot guarantee error-free results for every input.</p>`]};
+function adSlot(){return `<div class="ad">Advertisement<br><small>Google AdSense space — paste your ad code here</small></div>`}
+function home(){
+ document.title='TOOLVERSE — One Platform. Endless Possibilities.';
+ $('#app').innerHTML=`
+ <section class="hero"><h1>One Platform.<br><span>Endless Possibilities.</span></h1>
+ <p>20 free tools for PDFs, images, text, calculations and more — fast, private and right in your browser. No login needed.</p>
+ <div class="searchbox"><input id="q" type="text" placeholder="Search tools… e.g. pdf, emi, qr" aria-label="Search tools"><button id="qb">Search</button></div>
+ <div class="chips" id="chips"><button class="chip active" data-c="All">All Tools</button>${CATS.map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join('')}</div>
+ </section>
+ ${adSlot()}
+ <div class="grid" id="grid"></div>
+ <p id="none" class="hidden" style="text-align:center;color:var(--mut);margin-top:30px">No tools found. Try another search.</p>
+ ${adSlot()}
+ <section class="info panel"><h2>Why TOOLVERSE?</h2>
+ <ul><li><b>Private by design:</b> files are processed on your device, never uploaded.</li>
+ <li><b>Free &amp; no login:</b> every tool works instantly on Android and desktop.</li>
+ <li><b>Honest results:</b> real before/after sizes and formulas — no fake statistics.</li></ul>
+ <h2>Learn: choosing the right tool</h2>
+ <p><b>PDF Merger vs Splitter:</b> use Merger to combine documents into one file for sharing; use Splitter to extract only the pages you need. <b>Image Compressor vs Resizer:</b> compression reduces file size with slight quality loss, resizing changes dimensions. For websites, resize first, then compress. <b>JPG vs PNG vs WebP:</b> JPG suits photos, PNG suits graphics and transparency, WebP gives the smallest web files. Try our <a href="#/tool/image-format-converter">Image Format Converter</a> to compare.</p>
+ </section>`;
+ let cat='All';const grid=$('#grid');
+ const render=()=>{const q=$('#q').value.trim().toLowerCase();
+  const list=TOOLS.filter(t=>(cat==='All'||t.cat===cat)&&(!q||(t.name+' '+t.cat+' '+t.desc).toLowerCase().includes(q)));
+  grid.innerHTML=list.map(t=>`<article class="card" onclick="location.hash='#/tool/${t.slug}'"><div class="ico">${t.ico}</div><h3>${t.name}</h3><p>${t.desc}</p><span class="cat">${t.cat}</span></article>`).join('');
+  $('#none').classList.toggle('hidden',list.length>0)};
+ $('#q').oninput=render;$('#qb').onclick=render;
+ $$('#chips .chip').forEach(ch=>ch.onclick=()=>{cat=ch.dataset.c;$$('#chips .chip').forEach(x=>x.classList.toggle('active',x===ch));render()});
+ render();window.scrollTo(0,0);
+}
+function toolPage(slug){
+ const t=TOOLS.find(x=>x.slug===slug);if(!t)return home();
+ document.title=t.name+' — Free Online Tool | TOOLVERSE';
+ const md=document.querySelector('meta[name=description]');if(md)md.content=t.desc+' Free, private, no login. Part of TOOLVERSE.';
+ const related=TOOLS.filter(x=>x.cat===t.cat&&x.slug!==t.slug).slice(0,3);
+ $('#app').innerHTML=`
+ <a class="back" href="#/">← All tools</a>
+ <section class="panel"><h1>${t.ico} ${t.name}</h1><p class="sub">${t.desc}</p>
+ ${t.html}
+ <div class="info"><h2>How to use ${t.name}</h2><ul>${t.how.map(h=>`<li>${h}</li>`).join('')}</ul>
+ <h2>Example</h2><p>${t.ex}</p>
+ <h2>Frequently Asked Questions</h2>
+ ${t.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
+ </div></section>
+ ${adSlot()}
+ ${related.length?`<h2 style="margin-top:10px">Related tools</h2><div class="grid">${related.map(r=>`<article class="card" onclick="location.hash='#/tool/${r.slug}'"><div class="ico">${r.ico}</div><h3>${r.name}</h3><p>${r.desc}</p><span class="cat">${r.cat}</span></article>`).join('')}</div>`:''}`;
+ t.init();window.scrollTo(0,0);
+}
+function page(name){
+ const p=PAGES[name];if(!p)return home();
+ document.title=p[0]+' | TOOLVERSE';
+ $('#app').innerHTML=`<a class="back" href="#/">← Home</a><section class="panel info"><h1>${p[0]}</h1>${p[1]}</section>${adSlot()}`;
+ window.scrollTo(0,0);
+}
+function route(){
+ const h=location.hash||'#/';
+ if(h.startsWith('#/tool/'))toolPage(h.slice(7));
+ else if(h.startsWith('#/page/'))page(h.slice(7));
+ else home();
+}
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
